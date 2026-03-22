@@ -1,0 +1,33 @@
+RuleSet,com.example.rulesservice.rules
+Import,com.example.rulesservice.domain.DocumentRequest
+Import,com.example.rulesservice.domain.DocumentResult
+
+RuleTable,Required Documents by Country State Year Age
+CONDITION,CONDITION,CONDITION,CONDITION,CONDITION,CONDITION,ACTION
+DocumentRequest,DocumentRequest,DocumentRequest,DocumentRequest,DocumentRequest,$res : DocumentResult,
+country == "$param",state == "$param",age >= $param,age < $param,year >= $param,,$res.addDocument("$param")
+Country,State / Region,Min Age (>=),Under Age (<),From Year (>=),Bind Result,Required Document
+USA,,,,,,"Passport or National ID"
+USA,,18,,,,"Social Security Card"
+USA,,,18,,,"Birth Certificate"
+USA,,,18,,,"Guardian Consent Form"
+USA,California,,,,,California State ID
+USA,Texas,,,,,Texas State ID
+USA,New York,,,,,New York State ID
+India,,,,,,Aadhaar Card
+India,,,,,,PAN Card
+India,,18,,,,"Voter ID Card"
+India,,,18,,,"School / Birth Certificate"
+UK,,,,,,British Passport or National ID
+UK,,18,,,,"National Insurance Number"
+UK,,,18,,,"Birth Certificate"
+UK,,,18,,,"Guardian Consent Form"
+UK,England,,,,,DVLA Driving Licence
+UK,Scotland,,,,,Scottish Government ID
+UK,Wales,,,,,Welsh Government ID
+UK,Northern Ireland,,,,,Northern Ireland Electoral Identity Card
+UK,,18,,,,"UK Biometric Residence Permit (if applicable)"
+,,16,,,,"Driving License Application"
+,,60,,,,"Senior Citizen Certificate"
+,,,,2021,,"COVID Vaccination Certificate"
+,,,,2023,,"Digital Identity Verification (e-KYC)"

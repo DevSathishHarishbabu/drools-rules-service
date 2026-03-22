@@ -1,0 +1,178 @@
+package com.example.rulesservice.rules;
+
+import com.example.rulesservice.domain.DocumentRequest;
+import com.example.rulesservice.domain.DocumentResult;
+
+// --- USA rules ---
+
+rule "USA - National ID Required"
+    when
+        $req: DocumentRequest(country == "USA")
+        $res: DocumentResult()
+    then
+        $res.addDocument("Passport or National ID");
+end
+
+rule "USA Adult - Social Security Card"
+    when
+        $req: DocumentRequest(country == "USA", age >= 18)
+        $res: DocumentResult()
+    then
+        $res.addDocument("Social Security Card");
+end
+
+rule "USA Minor - Birth Certificate and Guardian Consent"
+    when
+        $req: DocumentRequest(country == "USA", age < 18)
+        $res: DocumentResult()
+    then
+        $res.addDocument("Birth Certificate");
+        $res.addDocument("Guardian Consent Form");
+end
+
+rule "USA - California State ID"
+    when
+        $req: DocumentRequest(country == "USA", state == "California")
+        $res: DocumentResult()
+    then
+        $res.addDocument("California State ID");
+end
+
+rule "USA - Texas State ID"
+    when
+        $req: DocumentRequest(country == "USA", state == "Texas")
+        $res: DocumentResult()
+    then
+        $res.addDocument("Texas State ID");
+end
+
+rule "USA - New York State ID"
+    when
+        $req: DocumentRequest(country == "USA", state == "New York")
+        $res: DocumentResult()
+    then
+        $res.addDocument("New York State ID");
+end
+
+// --- India rules ---
+
+rule "India - Aadhaar and PAN Card"
+    when
+        $req: DocumentRequest(country == "India")
+        $res: DocumentResult()
+    then
+        $res.addDocument("Aadhaar Card");
+        $res.addDocument("PAN Card");
+end
+
+rule "India Adult - Voter ID Eligible"
+    when
+        $req: DocumentRequest(country == "India", age >= 18)
+        $res: DocumentResult()
+    then
+        $res.addDocument("Voter ID Card");
+end
+
+rule "India Minor - School Certificate"
+    when
+        $req: DocumentRequest(country == "India", age < 18)
+        $res: DocumentResult()
+    then
+        $res.addDocument("School / Birth Certificate");
+end
+
+// --- UK rules ---
+
+rule "UK - National ID Required"
+    when
+        $req: DocumentRequest(country == "UK")
+        $res: DocumentResult()
+    then
+        $res.addDocument("British Passport or National ID");
+end
+
+rule "UK Adult - National Insurance Number"
+    when
+        $req: DocumentRequest(country == "UK", age >= 18)
+        $res: DocumentResult()
+    then
+        $res.addDocument("National Insurance Number");
+        $res.addDocument("UK Biometric Residence Permit (if applicable)");
+end
+
+rule "UK Minor - Birth Certificate and Guardian Consent"
+    when
+        $req: DocumentRequest(country == "UK", age < 18)
+        $res: DocumentResult()
+    then
+        $res.addDocument("Birth Certificate");
+        $res.addDocument("Guardian Consent Form");
+end
+
+rule "UK - England DVLA Driving Licence"
+    when
+        $req: DocumentRequest(country == "UK", state == "England")
+        $res: DocumentResult()
+    then
+        $res.addDocument("DVLA Driving Licence");
+end
+
+rule "UK - Scotland Government ID"
+    when
+        $req: DocumentRequest(country == "UK", state == "Scotland")
+        $res: DocumentResult()
+    then
+        $res.addDocument("Scottish Government ID");
+end
+
+rule "UK - Wales Government ID"
+    when
+        $req: DocumentRequest(country == "UK", state == "Wales")
+        $res: DocumentResult()
+    then
+        $res.addDocument("Welsh Government ID");
+end
+
+rule "UK - Northern Ireland Electoral ID"
+    when
+        $req: DocumentRequest(country == "UK", state == "Northern Ireland")
+        $res: DocumentResult()
+    then
+        $res.addDocument("Northern Ireland Electoral Identity Card");
+end
+
+// --- Universal age-based rules ---
+
+rule "Driving License Eligible (Age >= 16)"
+    when
+        $req: DocumentRequest(age >= 16)
+        $res: DocumentResult()
+    then
+        $res.addDocument("Driving License Application");
+end
+
+rule "Senior Citizen Benefits (Age >= 60)"
+    when
+        $req: DocumentRequest(age >= 60)
+        $res: DocumentResult()
+    then
+        $res.addDocument("Senior Citizen Certificate");
+end
+
+// --- Year-based rules ---
+
+rule "Post-2020 - COVID Vaccination Certificate"
+    when
+        $req: DocumentRequest(year >= 2021)
+        $res: DocumentResult()
+    then
+        $res.addDocument("COVID Vaccination Certificate");
+end
+
+rule "Post-2023 - Digital Identity Verification"
+    when
+        $req: DocumentRequest(year >= 2023)
+        $res: DocumentResult()
+    then
+        $res.addDocument("Digital Identity Verification (e-KYC)");
+end

@@ -1,0 +1,47 @@
+package com.example.rulesservice.rules;
+
+import com.example.rulesservice.domain.Order;
+import com.example.rulesservice.domain.Customer;
+import com.example.rulesservice.domain.Customer.CustomerTier;
+
+// Rule 1: 10% discount for orders between $100 and $200 (exclusive)
+rule "10% Discount for $100-$200 Orders"
+    when
+        $o: Order(orderTotal > 100 && orderTotal <= 200)
+    then
+        $o.addDiscount("Volume10", 10.0);
+end
+
+// Rule 2: 15% discount for orders over $200
+rule "15% Discount for Orders Over $200"
+    when
+        $o: Order(orderTotal > 200)
+    then
+        $o.addDiscount("Volume15", 15.0);
+end
+
+// Rule 3: 5% extra discount for GOLD customers
+rule "5% Extra for GOLD Customers"
+    when
+        $c: Customer(tier == CustomerTier.GOLD)
+        $o: Order(customer != null)
+    then
+        $o.addDiscount("GoldTier", 5.0);
+end
+
+// Rule 4: 5% extra discount for PLATINUM customers
+rule "5% Extra for PLATINUM Customers"
+    when
+        $c: Customer(tier == CustomerTier.PLATINUM)
+        $o: Order(customer != null)
+    then
+        $o.addDiscount("PlatinumTier", 5.0);
+end
+
+// Rule 5: Free shipping for orders with more than 3 items
+rule "Free Shipping for 4+ Items"
+    when
+        $o: Order(items.size() > 3)
+    then
+        $o.setFreeShipping(true);
+end

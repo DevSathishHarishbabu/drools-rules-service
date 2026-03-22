@@ -1,0 +1,9 @@
+build/
+.gradle/
+*.class
+*.jar
+*.war
+*.ear
+.DS_Store
+*.log
+.env
